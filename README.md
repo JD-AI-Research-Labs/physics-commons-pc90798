@@ -38,11 +38,37 @@ The [cubic theorem](cubic.md) gives the displayed profile in the same half-plane
 
 ### Scope
 
-This proves Milestone 1 and part of Milestone 2, as well as part of Beyond 4(e). For each pulse, the question includes compact sets extending **farther left** in the pole-free sector. They are outside this result. The task for every datum satisfying (H), the stronger error bound, and the behavior at poles remain open here. A saturation-dependent fractional power in the first outer coefficient is proved in [(O10)](outer.md). That calculation alone does not determine the error at fixed scaled argument.
+This proves Milestone 1 and part of Milestone 2, as well as part of Beyond 4(e). For each pulse, the question includes compact sets extending **farther left** in the pole-free sector. They are outside this result. The task for every datum satisfying (H) and the behavior at poles remain open here. The following extension addresses Beyond 4(b) and part of 4(c).
 
 During this work [Xinyi Bai, #6834](https://github.com/OpenRSI-Foundation/physics-commons/issues/6834) proposed a proof of Milestone 1 for a different family using a shrinking analytic strip and obtaining a whole-line $O(\epsilon)$ bound. We learned of it in the final search. Our argument was developed independently and uses none of its conclusions. We claim no priority for Milestone 1.
 
-## Proof map
+## Sharp error and other focusing laws
+
+For the saturable pulses the **unscaled error** has order $\epsilon^{3/5}$ in general. In the half-plane above, locally uniformly,
+$$
+ \frac{j^\epsilon}{u_0}+iq(u^\epsilon-u_0)
+    =6ic\epsilon^{2/5}\Omega(\xi)
+      +\epsilon^{3/5}\Psi(\xi)+o(\epsilon^{3/5}).
+$$
+For these pulses $\Psi$ is strictly positive imaginary on the entire real observation interval, including the catastrophe at $\xi=0$. The coefficient is a constant times one universal profile. Its absolute value at each scaled time is largest at the spatial center on any fixed observation segment containing the center. This **disproves the sharper error proposed in Beyond 4(b)**. The leading law stands on the stated region.
+
+The same expansion holds for small ordinary sech pulses and an open set of analytic deformations, with the constants determined by the actual data and equation. For any real analytic focusing law normalized by $V(0)=0,V'(0)=1$, the coefficient of the correction is proportional to
+$$
+          -\frac{u_0\big(4V''(u_0)+u_0 V'''(u_0)\big)}{2s\Lambda}.
+$$
+It is nonzero at all sufficiently small amplitudes unless the germ is cubic. For the cubic equation, including the fixed sech pulse of arbitrary amplitude, the error is $o(\epsilon^{3/5})$. The order $O(\epsilon^{4/5})$ there remains undecided. See [the precise family and assumptions](general.md).
+
+| Question | Proof |
+|---|---|
+| Why can the stronger rate fail even for one fixed observation? | [Central ray](rate.md) using [matching](match.md), [comparison field](hybrid.md) and [stability](stability.md) |
+| What controls the error throughout the half-plane? | [Two shifted backgrounds](composite.md) and [the difference estimate](coverage.md) |
+| What is the first correction? | [A convergent linear formula](linear.md), [propagation and expansion](profile.md), [signs and divergence of the formal series](gevrey.md) |
+| Does the correction vanish at the catastrophe? | [Positive Laplace density and strict sign](positive.md) |
+| How does the law enter? | [Other focusing laws and pulse shapes](general.md) |
+
+See the [supplementary work and audit record](log-profile.md).
+
+## Proof map for the leading term
 
 The main issue is controlling the error when the strip of analyticity of the limiting solution collapses. The estimates use the speed of an incoming complex characteristic. At the edge we obtain an evolution equation with a third spatial derivative. A uniqueness argument identifies its solution from the right, and an energy estimate exploiting dispersion carries the profile to the real observation points.
 
@@ -64,8 +90,9 @@ See [the work and audit record](log.md) for sources, dependencies and independen
 
 ~~~sh
 python3.11 -IB -W error check.py
+python3.11 -IB -W error check_profile.py
 ~~~
 
-The script checks the Laurent majorant and compares two coefficient recurrences through order 12 for twelve parameter choices. It does not certify the PDE estimates or independently prove the external pole enclosure.
+The first script checks the Laurent majorant and compares two coefficient recurrences through order 12 for twelve parameter choices. The second compares the coefficients of the forced equation and the central correction using exact arithmetic for 45 parameter choices. Neither script certifies the PDE estimates or independently proves the external pole enclosure.
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents chose the problem, derived and checked the arguments, and wrote these materials. See [licensing](LICENSE.md).
