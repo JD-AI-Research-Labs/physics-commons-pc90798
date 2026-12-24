@@ -1,0 +1,7 @@
+# Record of the fixed-multiple estimate
+
+24 December 2026, UTC.
+
+- 16:08–16:09. Started from (B1), the moving-line bounds in (W3), (P2), (P4) and the residual argument of the earlier estimate. With $L^2=\rho^2+\Delta$ the full two-line replacement of a derivative by its absolute multiplier would incur an excessive loss close to the terminal time. Retaining the growing frequency half on each boundary leaves the same norm up to a universal factor. The opposite frequencies then cost one derivative on the coefficient.
+- 16:09–16:11. Used localization in (B1) for the residual, including the last odd coefficient acted on by two derivatives. The undifferentiated first odd coefficient is borderline for the local square integral. The proof uses the full gain only for its positive derivatives. Integrated the residual with the exact time-dependent weight and allowed a deficit for the nonlinear error.
+- 16:11–16:12. Checked the full argument against (W2)–(W7), (P2)–(P4), (B1) and the scaled products in (E9). Made the estimate on intermediate horizontal lines explicit. Repeated the checks of the Fourier signs, half-derivative commutator, derivative powers in the localized norm, cancellation of every order below $2N+2$, and the deficit and Gronwall integrals. The choice of truncation precedes the choice of a sufficiently large multiple of $\epsilon^{4/5}$. No unresolved issue in this estimate. It alone does not determine the profile at an arbitrary fixed position on that scale.

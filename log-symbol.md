@@ -1,0 +1,7 @@
+# Record of the dispersive estimate
+
+24 December 2026, UTC.
+
+- 16:13–16:16. Kept only the growing frequency half on each analytic boundary. The skew amplitude matrix in (W2) couples the second and third components. A metric perturbation joining the first and third therefore contributes to the first and second. Chose its Fourier magnitude proportional to $\mu/(1+\mu^2)$ for $\mu=\nu|\xi|$.
+- 16:16–16:19. Derived a uniform background deficit using both off-diagonal entries of the conjugated matrix and the sign of the saturation derivative. This avoids imposing smallness of the remaining time on the gap estimate. Checked the first Fourier moment, the multiplier commutations, and the scaled half-derivative product estimate with five total derivatives and three derivatives in supremum.
+- 16:19–16:21. Checked (G1)–(G11) against (S1), (S3), (W2), (W3), (T5) and (Sm1). In particular $R_\sigma J$ has only entry $(1,2)=-i\sigma/2$, and the negative sign in the symbol comes from $\partial_X^2$. As a sign check I separately compared both quadratic identities against direct matrix multiplication on 200 complex inputs per sign, with discrepancy below $8\cdot10^{-15}$. The proof uses the exact algebra. After specifying the orthogonal projection and integrated forcing condition, repeated the proof checks including the frequency split and the interval bound. No unresolved issue. The estimate is conditional on (G4), whose improvement uses the profile identification in [extension.md](extension.md).

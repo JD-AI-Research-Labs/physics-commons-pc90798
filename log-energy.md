@@ -1,0 +1,7 @@
+# Work record for the high-order stability argument
+
+24 December 2026, UTC.
+
+* 16:03–16:04. Checked the required input against [wave.md](wave.md), [window.md](window.md) and [amplitude.md](amplitude.md). At fixed order the extra speed in the linearization about the truncated series has integral bounded by a constant times $|\nu|\log(1/\Delta)+\nu^2\Delta^{-3/2}$. Its contribution divided by $\Delta$ vanishes for each fixed exponent strictly below $4/5$.
+* 16:04–16:06. Used the binomial formula for the integer-order energy to keep all differentiated coefficients in the supremum norm. Symmetrized the kernel of $|D|$ to retain coefficient one on the undifferentiated Hermitian imaginary part. The complementary half of the frequencies has an explicit integrable convolution kernel. Estimated the residual by the expansion on a complex parameter disc of radius $\Delta^{5/4}$, without differentiating time-dependent norms of individual coefficients.
+* 16:06–16:07. Checked the full [energy argument](energy.md) again after clarifying the error for individual times. Recomputed the signs, the factor $1/(4\pi)$ in (E7), the $1/h$ norm of the convolution kernel, the independence of the Gronwall exponent from the truncation order, the scaled nonlinear product bound, the passage from projected solutions to the wave and the powers in (E11). No unresolved issue in this step. It uses (B1) as input and does not give a result at bounded scaled Painlevé argument.
