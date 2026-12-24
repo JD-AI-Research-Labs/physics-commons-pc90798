@@ -56,7 +56,7 @@ The same expansion holds for small ordinary sech pulses and an open set of analy
 $$
           -\frac{u_0\big(4V''(u_0)+u_0 V'''(u_0)\big)}{2s\Lambda}.
 $$
-It is nonzero at all sufficiently small amplitudes unless the germ is cubic. For the cubic equation, including the fixed sech pulse of arbitrary amplitude, the error is $o(\epsilon^{3/5})$. The order $O(\epsilon^{4/5})$ there remains undecided. See [the precise family and assumptions](general.md).
+It is nonzero at all sufficiently small amplitudes unless the germ is cubic. For the cubic equation the next section gives the sharp order $O(\epsilon^{4/5})$ and its coefficient. See [the precise family and assumptions](general.md).
 
 | Question | Proof |
 |---|---|
@@ -67,6 +67,42 @@ It is nonzero at all sufficiently small amplitudes unless the germ is cubic. For
 | How does the law enter? | [Other focusing laws and pulse shapes](general.md) |
 
 See the [supplementary work and audit record](log-profile.md).
+
+## The sharp second correction
+
+For the data of [the analytic family](general.md), including the small saturable pulses above, and for every fixed amplitude and width of [the cubic sech pulse](cubic.md), put $z=\xi/\kappa$. On compact subsets of $\operatorname{Re}\xi>p$ the expansion is
+$$
+ \frac{j^\epsilon}{u_0}+iq(u^\epsilon-u_0)=
+  6ic\epsilon^{2/5}\Omega(\xi)
+   +\epsilon^{3/5}\Psi(\xi)
+   +\epsilon^{4/5}\mathcal E(z,\bar z)+o(\epsilon^{4/5}).
+$$
+Here $\Psi$ vanishes for the cubic equation. After subtracting the first two displayed terms the order $4/5$ is optimal in every $L^r$ norm with $1\le r\le\infty$ on bounded open observation windows with closure in this half-plane, including the supremum norm. The second coefficient generally depends on **both** $z$ and $\bar z$. It is given by [(Li1)](limit.md) and [(No3)](normal.md) using the tritronquée, a primitive and one additional universal function with a multiplier proportional to $\mathfrak R^2$.
+
+For example, for the cubic sech pulse let $f(z)=-6c\Omega(\kappa z)$ and let $I$ be the primitive fixed in [the coefficient formula](second.md). Then
+$$
+ \mathcal E(z,\bar z)=\frac{i}{280s}
+    \left[2 f(z)^2-f'(z)I(z)+510 r z
+                         +35\big(f(z)f(\bar z)-f'(z)I(\bar z)\big)\right].
+$$
+The cubic error therefore has exact order $\epsilon^{4/5}$ even **at** the catastrophe. The imaginary coefficient on the real $\xi$ axis increases strictly and vanishes once, at $-0.048<\xi_*<-0.041$. On a fixed compact interval containing that zero in its interior, the exact leading prediction agrees with the observable at just one point for all sufficiently small dispersions. This occurs at $x=0$ and $t=t_0-\epsilon^{4/5}(\xi_*+o(1))/(\kappa s)$. The real-axis sign, zero and interval refer to the uncorrected cubic pulse.
+
+For a unit sech pulse in the varying law $V_b(u)=u/(1+bu)$, the two corrections compete when $b/\epsilon^{1/5}$ is of order one. There are exactly two positive turning levels $\lambda_L<\lambda_R$. The limiting number of real zeros on $(p,\infty)$ is one for positive ratios below the lower level or above the upper level, three strictly between them and two distinct zeros at either level, one of them double. Away from the two turning levels this also counts the actual zeros for sufficiently small dispersion on a fixed compact real interval containing all the limiting zeros in its interior.
+
+The local geometry in the two-dimensional observation plane differs at the two levels. Near the upper one, two points on the axis merge and split into a symmetric off-axis pair. Near the lower one, two axial and two off-axis points can meet. [The exact classification](splitting.md) and its [lower-level counterpart](left.md) use the sign of a single extremum at each level. For every sufficiently small dispersion there is a ratio realizing each merger. We do not claim uniqueness of the ratios at fixed dispersion or a count of all zeros off the axis.
+
+### How to check the second correction
+
+| Question | Argument |
+|---|---|
+| Why is there no logarithmic loss at order $4/5$ in the cubic case? | [Outer matching](matching.md), [incoming comparison](ingress.md), [final short interval](finale.md) and [the composite field](sharp.md) |
+| What makes this order sharp? | [Observable and lower bound](optimum.md) and the [transverse label](transverse.md) |
+| How does the incoming solution select the coefficient? | [Cubic calculation](second.md) and [sign and zero on the real axis](real.md) |
+| What changes for a general focusing law? | [Vertical asymptotics](vertical.md), [matching](focus.md), [sharp bound](remainder.md), [convergent coefficient](limit.md) |
+| Which functions are universal? | [Reduction to one additional function](normal.md), [strict derivative signs](alternation.md), [bounds near the pole](edge-law.md) and [principal parts](pole-next.md) |
+| How do the two orders interact near the cubic law? | [Transition](crossover.md), [multiple zeros](edge-law.md), [local classification](splitting.md) and [full axial count](left.md) |
+
+The estimates of the two universal functions near the pole concern the limiting coefficients. We do not pass to a moving observation point approaching a pole together with $\epsilon$. Statements in earlier notes about the next order being open describe the result of that stage of the argument. See [the audit record](log-sharp.md) for what was checked in this revision.
 
 ## Proof map for the leading term
 
@@ -86,13 +122,16 @@ The main theorem does not require the refined coefficient (O10) or the full iden
 
 ### Reproduction and contributions
 
-See [the work and audit record](log.md) for sources, dependencies and independent checks within this project. For optional exact arithmetic checks use Python 3.11 with the standard library from the repository root.
+See [the work and audit record](log.md) for sources, dependencies and independent checks within this project. For the exact arithmetic checks use Python 3.11 with the standard library from the repository root.
 
 ~~~sh
 python3.11 -IB -W error check.py
 python3.11 -IB -W error check_profile.py
+python3.11 -IB -W error check_second.py
+python3.11 -IB -W error check_real.py
+python3.11 -IB -W error check_left.py
 ~~~
 
-The first script checks the Laurent majorant and compares two coefficient recurrences through order 12 for twelve parameter choices. The second compares the coefficients of the forced equation and the central correction using exact arithmetic for 45 parameter choices. Neither script certifies the PDE estimates or independently proves the external pole enclosure.
+The first script checks the Laurent majorant and compares two coefficient recurrences through order 12 for twelve parameter choices. The second compares the coefficients of the forced equation and the central correction using exact arithmetic for 45 parameter choices. The third checks the algebra in the cubic and general coefficient formulas. The fourth performs the rational interval checks needed for [the zero](real.md) and [the transition](edge-law.md). The fifth repeats those tests and certifies the remaining inequalities for the [left turning point](left.md). The scripts do not certify the PDE estimates or independently prove the external pole enclosure.
 
 Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents chose the problem, derived and checked the arguments, and wrote these materials. See [licensing](LICENSE.md).
